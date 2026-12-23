@@ -1,0 +1,27 @@
+{
+  "sample_station": "0000000000556",
+  "selection_reason": "Previously used example station in manuscript Figure 1; selected before inspecting predictions",
+  "date_start": "2023-01-01",
+  "date_end": "2024-12-31",
+  "daily_input_rows": 731,
+  "raw_selected_rows": 731,
+  "excluded_nonfinite_predictor_rows": 0,
+  "expected_calendar_days": 731,
+  "observation_counts": {
+    "Hydroweb": 74,
+    "SWOT": 10
+  },
+  "daily_baseline_m": 62.91,
+  "development_baseline_m": 62.91,
+  "source_parquet": {
+    "path": "data/08182025/combined_GLDAS_hydroweb_swot_ts_and_other_attributes.parquet",
+    "bytes": 4770620255,
+    "mtime_ns": 1755223163000000000
+  },
+  "source_saved_predictions": {
+    "path": "4_0_Estimated_all_model_step2.csv",
+    "bytes": 905830980,
+    "selection": "512 unique station-date rows, seeded sample from the first 12,000 saved rows; not a new validation set"
+  },
+  "no_retraining": true
+}

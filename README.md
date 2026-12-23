@@ -41,8 +41,26 @@ The networks use a custom loss function based on the Index of Agreement (IOA).
 Time-Densified-WSE/
 ├── README.md
 ├── LICENSE
-└── src/
+├── src/
+└── examples/
+    └── original_model/       # Runnable notebook, real sample inputs, 11 checkpoints
 ```
+
+## Run the original model
+
+The [example notebook](examples/original_model/README.md) uses the ten fold models and the ensemble from the manuscript to estimate daily water surface elevation. It includes two years of data for the station in Figure 1.
+
+For model training, we calculated relative water surface elevation at each station by subtracting the station-specific minimum elevation from each observed water surface elevation. Each of the ten fold models predicts this relative elevation in metres. During ensemble training and production inference, we scale each fold prediction using the same fixed bounds of 0 and 75 m.
+
+The ensemble predicts relative water surface elevation in metres. To obtain absolute water surface elevation, we add the station-specific minimum saved during model development. For the station in Figure 1, this minimum is **62.91 m**, so a relative estimate of 3 m corresponds to an absolute water surface elevation of **65.91 m**.
+
+```bash
+cd examples/original_model
+python -m pip install -r requirements.txt
+python -m notebook original_manuscript_inference.ipynb
+```
+
+Select **Run All** to save the daily estimates and plot them alongside Hydroweb and SWOT observations.
 
 ## Dataset Availability
 
